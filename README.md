@@ -16,6 +16,14 @@ To try it, open a multichain PDB or mmCIF file, or enter `fetch 4hsa` at the PyM
 
 Tested on **PyMOL 3.2 (Qt) for Windows**. Other versions and operating systems have not been verified.
 
+### Disable or re-enable the plugin
+
+1. Open **Plugin → Plugin Manager → Installed Plugins**.
+2. Find `auto_chain_groups` and clear **Load on startup**.
+3. Restart PyMOL to turn off automatic grouping. Groups already saved in a PyMOL session remain part of that session.
+
+To re-enable automatic grouping, select **Load on startup** for the same plugin and restart PyMOL.
+
 ## License
 
 [MIT](LICENSE)
