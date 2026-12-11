@@ -9,11 +9,11 @@ Automatically groups chains when you open a new multichain PDB or mmCIF file wit
 1. [Download auto_chain_groups.py](https://raw.githubusercontent.com/sunh7566-code/plugin-collection/main/plugins/pymol-auto-chain-groups/auto_chain_groups.py). If the browser displays the source, save it as `auto_chain_groups.py`.
 2. In PyMOL, open **Plugin → Plugin Manager**.
 
-   ![PyMOL Plugin menu with Plugin Manager highlighted](pymol-plugin-manager-menu.png)
+   ![PyMOL Plugin menu with Plugin Manager highlighted](plugins/pymol-auto-chain-groups/images/pymol-plugin-manager-menu.png)
 
 3. Open **Install New Plugin**, click **Choose file…**, and select the downloaded Python file.
 
-   ![Install New Plugin tab with the Choose file button](pymol-install-new-plugin.png)
+   ![Install New Plugin tab with the Choose file button](plugins/pymol-auto-chain-groups/images/pymol-install-new-plugin.png)
 
 4. Restart PyMOL.
 
@@ -25,7 +25,7 @@ Tested on **PyMOL 3.2 (Qt) for Windows**. Other versions and operating systems h
 
 After opening a multichain structure, expand the group ending in `_chains` in the object panel. In this example, chains A, B, and C appear as individually toggleable objects.
 
-![PyMOL showing an expanded chain group with chains A, B, and C](pymol-chain-groups-example.png)
+![PyMOL showing an expanded chain group with chains A, B, and C](plugins/pymol-auto-chain-groups/images/pymol-chain-groups-example.png)
 
 ### Disable or re-enable the plugin
 
@@ -64,11 +64,11 @@ Groups already saved in `.pse` sessions remain in those sessions after uninstall
 1. [下载 auto_chain_groups.py](https://raw.githubusercontent.com/sunh7566-code/plugin-collection/main/plugins/pymol-auto-chain-groups/auto_chain_groups.py)。如果浏览器直接显示源码，请将其另存为 `auto_chain_groups.py`。
 2. 在 PyMOL 中打开 **Plugin → Plugin Manager**。
 
-   ![PyMOL 的 Plugin 菜单中高亮显示 Plugin Manager](pymol-plugin-manager-menu.png)
+   ![PyMOL 的 Plugin 菜单中高亮显示 Plugin Manager](plugins/pymol-auto-chain-groups/images/pymol-plugin-manager-menu.png)
 
 3. 切换到 **Install New Plugin**，点击 **Choose file…**，选中下载的 Python 文件。
 
-   ![Install New Plugin 页面上的 Choose file 按钮](pymol-install-new-plugin.png)
+   ![Install New Plugin 页面上的 Choose file 按钮](plugins/pymol-auto-chain-groups/images/pymol-install-new-plugin.png)
 
 4. 重启 PyMOL。
 
@@ -80,7 +80,7 @@ Groups already saved in `.pse` sessions remain in those sessions after uninstall
 
 展开右侧的链组后，可以分别显示或隐藏 A、B、C 链。
 
-![PyMOL 中展开的链组，包含 A、B、C 三条链](pymol-chain-groups-example.png)
+![PyMOL 中展开的链组，包含 A、B、C 三条链](plugins/pymol-auto-chain-groups/images/pymol-chain-groups-example.png)
 
 ### 停用或重新启用
 
