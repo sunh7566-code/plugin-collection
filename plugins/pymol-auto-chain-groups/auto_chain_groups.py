@@ -2,7 +2,9 @@
 
 from functools import wraps
 
-from pymol import importing
+from pymol import cmd, importing, invocation
+
+STRUCTURE_FORMATS = {"pdb", "cif", "bcif", "mmcif"}
 
 
 def _group_molecule(api, model):
@@ -46,6 +48,36 @@ def _group_new_objects(api, before):
             print(f" Auto Chain Groups: could not group {model}: {error}")
 
 
+def _schedule_startup_groups():
+    from pymol.Qt import QtCore
+
+    # The native launcher passes files as deferred startup arguments.
+    pending = {
+        importing.filename_to_objectname(filename)
+        for filename in invocation.options.deferred
+        if filename and not filename.startswith("_do_")
+        and importing.filename_to_format(filename)[2] in STRUCTURE_FORMATS
+    }
+    if not pending:
+        return
+
+    def group_when_loaded():
+        current = set(cmd.get_names("objects"))
+        for model in sorted(pending & current):
+            if model + "_chains" not in current:
+                try:
+                    _group_molecule(cmd, model)
+                except Exception as error:
+                    print(f" Auto Chain Groups: could not group {model}: {error}")
+            pending.remove(model)
+        return not pending
+
+    def poll(remaining=100):
+        if not group_when_loaded() and remaining:
+            QtCore.QTimer.singleShot(100, lambda: poll(remaining - 1))
+
+    QtCore.QTimer.singleShot(0, poll)
+
 def __init_plugin__(app=None):
     from pmg_qt.pymol_qt_gui import PyMOLQtGUI
 
@@ -55,7 +87,7 @@ def __init_plugin__(app=None):
         @wraps(load_dialog)
         def open_with_groups(window, filename, **kwargs):
             fmt = importing.filename_to_format(filename)[2]
-            if fmt not in {"pdb", "cif", "bcif", "mmcif"}:
+            if fmt not in STRUCTURE_FORMATS:
                 return load_dialog(window, filename, **kwargs)
             api = window.cmd
             before = set(api.get_names("objects"))
@@ -66,6 +98,7 @@ def __init_plugin__(app=None):
 
         open_with_groups._auto_chain_groups = True
         PyMOLQtGUI.load_dialog = open_with_groups
+        _schedule_startup_groups()
 
     # Both synchronous and background fetch call this worker. Group only
     # after it finishes any chain filtering requested in the fetch command.
@@ -82,4 +115,3 @@ def __init_plugin__(app=None):
 
         fetch_with_groups._auto_chain_groups = True
         importing._multifetch = fetch_with_groups
-
