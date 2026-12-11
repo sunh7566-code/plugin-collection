@@ -1,6 +1,4 @@
-# Plugin Collection
-
-A collection of small plugins for scientific software.
+# Plugin of PyMOL by Hao
 
 ## PyMOL Auto Chain Groups
 
