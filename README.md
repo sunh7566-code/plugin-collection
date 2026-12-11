@@ -24,6 +24,16 @@ Tested on **PyMOL 3.2 (Qt) for Windows**. Other versions and operating systems h
 
 To re-enable automatic grouping, select **Load on startup** for the same plugin and restart PyMOL.
 
+### Uninstall
+
+1. Open **Plugin → Plugin Manager → Installed Plugins**.
+2. Find `auto_chain_groups`, click **Uninstall**, and confirm.
+3. Restart PyMOL to remove the plugin's effects from the running application.
+
+If you installed the plugin by copying the file into a PyMOL startup directory, or if Plugin Manager cannot remove that copy, close PyMOL and delete `auto_chain_groups.py` from the startup directory where you placed it. If you installed multiple copies, check each startup directory you used. Reopen PyMOL to verify that automatic grouping is gone.
+
+Groups already saved in `.pse` sessions remain in those sessions after uninstalling.
+
 ## License
 
 [MIT](LICENSE)
