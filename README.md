@@ -23,6 +23,12 @@ To try it, open a multichain PDB or mmCIF file, or enter `fetch 4hsa` at the PyM
 
 Tested on **PyMOL 3.2 (Qt) for Windows**. Other versions and operating systems have not been verified.
 
+### Example after installation
+
+After opening a multichain structure, expand the group ending in `_chains` in the object panel. In this example, chains A, B, and C appear as individually toggleable objects.
+
+![PyMOL showing an expanded chain group with chains A, B, and C](pymol-chain-groups-example.png)
+
 ### Disable or re-enable the plugin
 
 1. Open **Plugin → Plugin Manager → Installed Plugins**.
