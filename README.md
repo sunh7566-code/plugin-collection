@@ -9,8 +9,15 @@ Automatically groups chains when you open a new multichain PDB or mmCIF file wit
 ### Installation
 
 1. [Download auto_chain_groups.py](https://raw.githubusercontent.com/sunh7566-code/plugin-collection/main/plugins/pymol-auto-chain-groups/auto_chain_groups.py). If the browser displays the source, save it as `auto_chain_groups.py`.
-2. In PyMOL, choose **Plugin → Plugin Manager → Install New Plugin → Choose file…** and select the downloaded file.
-3. Restart PyMOL.
+2. In PyMOL, open **Plugin → Plugin Manager**.
+
+   ![PyMOL Plugin menu with Plugin Manager highlighted](pymol-plugin-manager-menu.png)
+
+3. Open **Install New Plugin**, click **Choose file…**, and select the downloaded Python file.
+
+   ![Install New Plugin tab with the Choose file button](pymol-install-new-plugin.png)
+
+4. Restart PyMOL.
 
 To try it, open a multichain PDB or mmCIF file, or enter `fetch 4hsa` at the PyMOL prompt. In the object panel, expand the group whose name ends in `_chains`.
 
