@@ -53,7 +53,7 @@ Groups already saved in `.pse` sessions remain in those sessions after uninstall
 
 ## 中文版
 
-这里收录用于科研软件的小插件。
+**Hao 的 PyMOL 插件**
 
 ### PyMOL 自动按链分组
 
