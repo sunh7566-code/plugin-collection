@@ -1,0 +1,21 @@
+# Plugin Collection
+
+A collection of small plugins for scientific software.
+
+## PyMOL Auto Chain Groups
+
+Automatically groups chains when you open a new multichain PDB or mmCIF file with **File → Open** or download a multichain structure with PyMOL's standard `fetch` command. Expand the group in the object panel to show or hide individual chains. The chains keep their original coordinates, and the complete source object is retained and hidden.
+
+### Installation
+
+1. [Download auto_chain_groups.py](https://raw.githubusercontent.com/sunh7566-code/plugin-collection/main/plugins/pymol-auto-chain-groups/auto_chain_groups.py). If the browser displays the source, save it as `auto_chain_groups.py`.
+2. In PyMOL, choose **Plugin → Plugin Manager → Install New Plugin → Choose file…** and select the downloaded file.
+3. Restart PyMOL.
+
+To try it, open a multichain PDB or mmCIF file, or enter `fetch 4hsa` at the PyMOL prompt. In the object panel, expand the group whose name ends in `_chains`.
+
+Tested on **PyMOL 3.2 (Qt) for Windows**. Other versions and operating systems have not been verified.
+
+## License
+
+[MIT](LICENSE)
